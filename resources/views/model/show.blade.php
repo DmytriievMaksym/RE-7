@@ -80,7 +80,7 @@
                         <a href="{{ route('model.index') }}" class="btn btn-outline-secondary px-3 py-2 rounded-3">
                             <i class="bi bi-arrow-left me-1"></i> До списку моделей
                         </a>
-
+                        @can('update',$model)
                         <div class="d-flex gap-2">
                             <a href="{{ route('model.edit', $model) }}" class="btn btn-warning text-dark fw-bold px-3 py-2 rounded-3 shadow-sm">
                                 <i class="bi bi-pencil-square me-1"></i> Редагувати
@@ -95,6 +95,7 @@
                                 </button>
                             </form>
                         </div>
+                        @endcan
                     </div>
 
                 </div>

@@ -15,9 +15,11 @@
                     Реєстр зареєстрованих моделей
                 </p>
             </div>
+            @can('create',ScaleModel::class)
             <a href="{{ route('model.create') }}" class="btn btn-warning text-dark fw-bold px-4 py-2 rounded-3 shadow-sm">
                 <i class="bi bi-plus-circle-fill me-1"></i> Додати модель
             </a>
+            @endcan
         </div>
 
 
@@ -198,9 +200,11 @@
                             </td>
 
                             <td class="text-end pe-4">
+                                @can('update',$model)
                                 <a href="{{ route('model.edit', $model) }}" class="btn btn-sm btn-outline-warning text-dark px-2 py-1 rounded-2 shadow-sm" title="Редагувати модель">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach
