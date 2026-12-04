@@ -9,6 +9,7 @@ use App\Http\Controllers\StatsController;
 use App\Http\Controllers\FilterController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\CabinetController;
 
 Route::get('/say/{message?}', [SiteController::class, 'say'])->name('site.say');
 
@@ -29,14 +30,32 @@ Route::middleware('auth')->group(function () {
         ->except(['index', 'show']);
     Route::resource('filters', FilterController::class)
         ->except(['show']);
-    Route::get('/users', [
-        UserController::class, 'index'
-    ])->name('users.index');
-    Route::get('/stats',[StatsController::class, 'pages'])->name('stats.pages');
-    Route::get('/stats/detail', [StatsController::class, 'detail'])->name('stats.detail');
-    Route::get('/stats/popular-models', [StatsController::class, 'popularModels'])->name('stats.popular');
     Route::resource('model', ScaleModelController::class)->except(['index', 'show']);
+    Route::get(
+        '/cabinet',
+        [CabinetController::class, 'index']
+    )->name('cabinet');
 });
+
+Route::middleware(['auth', 'role:admin'])->group(
+    function () {
+        Route::get('/users', [
+            UserController::class, 'index'
+        ])->name('users.index');
+        Route::get('/users/{user}/edit', [
+            UserController::class, 'edit'
+        ])->name('users.edit');
+        Route::put('/users/{user}', [
+            UserController::class, 'update'
+        ])->name('users.update');
+        Route::delete('/users/{user}', [
+            UserController::class, 'destroy'
+        ])->name('users.destroy');
+        Route::get('/stats',[StatsController::class, 'pages'])->name('stats.pages');
+        Route::get('/stats/detail', [StatsController::class, 'detail'])->name('stats.detail');
+        Route::get('/stats/popular-models', [StatsController::class, 'popularModels'])->name('stats.popular');
+    }
+);
 
 Route::get('/blog', [
     BlogController::class, 'index'

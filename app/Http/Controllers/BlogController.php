@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Http\Requests\BlogRequest;
 use App\Models\Filter;
 use App\Queries\BlogFilter;
+use Illuminate\Support\Facades\Gate;
 
 
 class BlogController extends Controller
@@ -51,6 +52,7 @@ class BlogController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', Blog::class);
         return view('blog.create', [
             'categories' => Category::orderBy('category_name')
                 ->pluck('category_name', 'category_id'),
@@ -63,6 +65,7 @@ class BlogController extends Controller
      */
     public function store(BlogRequest $request)
     {
+        Gate::authorize('create', Blog::class);
         $blog = Blog::create([
             ...$request->validated(),
             'user_id' => auth()->id(),
@@ -84,6 +87,7 @@ class BlogController extends Controller
      */
     public function edit(Blog $blog)
     {
+        Gate::authorize('update', $blog);
         $blog->load('filters');
         return view('blog.edit', [
             'blog' => $blog,
@@ -99,6 +103,7 @@ class BlogController extends Controller
      */
     public function update(BlogRequest $request, Blog $blog)
     {
+        Gate::authorize('update', $blog);
         $data = $request->validated();
         $blog->update(
             \Illuminate\Support\Arr::except(

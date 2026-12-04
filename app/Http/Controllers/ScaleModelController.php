@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\ScaleModel;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use App\Http\Requests\ModelRequest;
 use App\Models\Nomination;
 use Illuminate\Support\Arr;
 use App\Queries\ModelFilter;
 use App\Models\Author;
+use Illuminate\Support\Facades\Gate;
 
 class ScaleModelController extends Controller
 {
@@ -51,12 +53,14 @@ class ScaleModelController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', ScaleModel::class);
         $nominations = Nomination::with('translations')->get();
         return view('model.create', compact('nominations'));
     }
 
     public function store(ModelRequest $request)
     {
+        Gate::authorize('create', ScaleModel::class);
         $validated = $request->validated();
         $model = ScaleModel::create(Arr::except($validated, ['nominations']));
         $model->nominations()->sync($validated['nominations']);
@@ -71,6 +75,7 @@ class ScaleModelController extends Controller
 
     public function edit(ScaleModel $model)
     {
+        Gate::authorize('update', $model);
         $nominations = Nomination::with('translations')->get();
         $selectedNominations = $model->nominations()->pluck('nominations.key')->toArray();
         return view('model.edit', compact('model','nominations','selectedNominations'));
@@ -78,6 +83,7 @@ class ScaleModelController extends Controller
 
     public function update(ModelRequest $request, ScaleModel $model)
     {
+        Gate::authorize('update', $model);
         $validated = $request->validated();
         $model->update(Arr::except($validated, ['nominations']));
         $model->nominations()->sync($validated['nominations']);

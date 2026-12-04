@@ -118,9 +118,12 @@
                     <a class="nav-link" href="{{ route('blog.admin') }}">
                         Керування блогом
                     </a>
-                    <a class="nav-link" href="{{ route('stats.pages') }}">Статистика</a>
-                    <a class="nav-link" href="{{ route('users.index') }}">
-                        Користувачі
+                    @role('admin')
+                        <a class="nav-link" href="{{ route('stats.pages') }}">Статистика</a>
+                        <a class="nav-link" href="{{ route('users.index') }}">Користувачі</a>
+                    @endrole
+                    <a class="nav-link" href="{{ route('cabinet')}}">
+                        Кабінет
                     </a>
                     <a class="nav-link" href="{{ route('profile.edit') }}">
                         Мій профіль
